@@ -1,0 +1,217 @@
+{
+  "progetto": "Whe&Back",
+  "versione": "2026-11-20 / percentuali per variante e periodo, un segnalatore oppure più codici promozionali",
+  "ambiente": "collaudo",
+  "legenda": "Specifica di collaudo. Il credito al segnalatore, la dotazione aziendale e la riduzione del prezzo al compratore sono registrati separatamente. Tutti gli importi e i codici dei casi di prova sono simulati.",
+  "decisioni_di_antonino": {
+    "finanziatore": "BUY ALL FREE LTD",
+    "soglie_sconto_fornitore_percento": [
+      {
+        "sconto_minimo_incluso_pct": 50,
+        "sconto_massimo_escluso_pct": null,
+        "quota_riga_pct": 35
+      },
+      {
+        "sconto_minimo_incluso_pct": 42,
+        "sconto_massimo_escluso_pct": 50,
+        "quota_riga_pct": 27
+      },
+      {
+        "sconto_minimo_incluso_pct": 36,
+        "sconto_massimo_escluso_pct": 42,
+        "quota_riga_pct": 21
+      },
+      {
+        "sconto_minimo_incluso_pct": 0,
+        "sconto_massimo_escluso_pct": 36,
+        "quota_riga_pct": null
+      }
+    ],
+    "credito_sul_proprio_acquisto_pct": 0,
+    "codice_da_valutare_in_ogni_ordine": true,
+    "codice_facoltativo_per_acquistare": true,
+    "livelli_di_invito": 1,
+    "destinazioni_esclusive": {
+      "segnalatore": "Il cliente inserisce un codice personale valido. Il prezzo resta intero. Il segnalatore diretto riceve il 21%, il 27% o il 35% sulla base idonea di ciascuna riga, in base allo sconto fornitore. Credito acquirente, sconto promozionale e quota interna di questa vendita sono zero.",
+      "vuoto": "Il cliente conclude con il campo vuoto. Paga il prezzo intero, nessun privato riceve credito. Per ogni riga idonea la quota teorica di fascia resta alla LTD per le campagne. Il codice gestionale della LTD resta da nominare. Il registro misura la sola quota, non tutto il margine.",
+      "promozione": "Una o più promozioni esplicitamente selezionate. Calcolare per riga la percentuale valida per lo SKU. Sconto immediato del 3–13% per l’acquirente sui prodotti inclusi. Nessun premio o nuova quota al fondo su qualsiasi riga dell’ordine."
+    },
+    "acquisti_successivi": "Ogni ordine riceve una nuova scelta fra un segnalatore, uno o più codici promozionali oppure acquisto senza codice.",
+    "premio_auto_base_5_percento": false,
+    "nessun_premio_agli_invitanti_indiretti": true,
+    "riferimento_commerciale_indicato": "Prezzo di vendita al cliente del prodotto. Per il calcolo occorre ancora precisare prezzo ordinario o promozionale e trattamento IVA.",
+    "preferenza_su_massimale_e_budget": {
+      "indicazione": "Antonino preferisce evitare massimali commerciali individuali e budget mensili prestabiliti per i premi. Il tetto di prova di 1.000 euro va rimosso.",
+      "tetto_individuale_approvato_eur": null,
+      "budget_apportato_eur": null,
+      "nota": "La dotazione per le campagne si misura sulle quote aziendali confermate, al netto delle rettifiche e degli importi già impegnati o utilizzati."
+    },
+    "data_obiettivo_lancio": "2026-12-01",
+    "approvatore_finale": "Antonino Gatto",
+    "data_obiettivo_costituisce_autorizzazione_automatica": false,
+    "codici_sconto": {
+      "percentuale_minima_inclusa": 3,
+      "percentuale_massima_inclusa": 13,
+      "beneficiario": "acquirente della riga ammessa",
+      "pubblicazione": "Tabella dei bonus sul sito con codice, prodotti ammessi, percentuale e scadenza.",
+      "scadenza_obbligatoria": true,
+      "rinnovabili_di_mese_in_mese": true
+    },
+    "significato_credito_proprio_zero": "Il credito differito in punti per la propria vendita è zero in collaudo. Con codice promozionale l’acquirente può ricevere una riduzione immediata sul prezzo.",
+    "massimo_segnalatori_per_ordine": 1,
+    "selezione_modalita_per_ordine": [
+      "segnalatore",
+      "sconti",
+      "vuoto"
+    ],
+    "piu_codici_sconto_per_ordine": true,
+    "calcolo_per_sku_variante_e_quantita": true,
+    "scheda_per_sku": [
+      "prezzo del prodotto",
+      "percentuale premio destinato al segnalatore e validità",
+      "ciascun codice utilizzabile dal cliente, percentuale di sconto, prezzo con quel codice e periodo",
+      "disponibilità al momento della consultazione"
+    ]
+  },
+  "proposta_tecnica_per_il_collaudo": {
+    "checkout": "In modalità promozionale il cliente aggiunge o rimuove i codici dall’elenco. Lo stesso codice può coprire più SKU, anche a tassi diversi. Per ogni riga individua tutti i codici selezionati applicabili; se ve ne sono più di uno proponi il maggior risparmio e chiedi conferma di un codice. Quantità e righe scoperte seguono la regola per SKU. Per sostituire sconti con segnalatore o viceversa, mostra i nuovi importi e chiedi esplicita conferma. Il codice proveniente da un link è visibile e rimovibile.",
+    "codice_errato_inattivo_o_proprio": "Il server convalida identità, tipo, validità, saldo eventuale, copertura e scelta. Indicare singolarmente il codice da correggere, sospeso, scaduto, senza articoli applicabili, proprio oppure incompatibile con la modalità. Conservare le altre scelte ancora valide. Consenti correzione o rimozione e conferma del totale prima del pagamento. Per errori temporanei consentire riprova.",
+    "codice_assente_dopo_conferma": "Il server registra una destinazione interna di esempio PROMO_INTERNO, nome definitivo delegato all’azienda, quando il cliente conclude con campo vuoto. Non esporre tale identificativo come codice utilizzabile dal pubblico.",
+    "natura_del_fondo": "Un unico registro gestionale promozioni della LTD, con saldi distinti per valuta. PROMO_INTERNO è un esempio di identificativo di sistema. Il cliente non lo inserisce. Non esistono destinatario privato, punti spendibili da un utente aziendale o bonifico automatico; l’eventuale conto bancario dedicato è una scelta di tesoreria.",
+    "classificazione": "Ogni articolo usa lo sconto fornitore documentato rispetto al prezzo di riferimento approvato. A prezzi omogenei vale 100 × (prezzo di riferimento − costo fornitore) / prezzo di riferimento. Conservare il valore con precisione sufficiente prima del confronto. Prezzo nullo o zero, sconto assente o fuori da 0–100%, valuta o basi IVA incompatibili richiedono verifica.",
+    "base_esclusivamente_per_gli_esempi": "Per i premi di fascia, gli esempi assumono una base di 100 EUR netti della riga. Per uno sconto cliente usare in anteprima il prezzo merce mostrato a carrello prima di quel codice e comprensivo dell’IVA quando dovuta, escluse le spese di consegna. Le prove promo specificano una base di prezzo mostrato al cliente. Fatture, IVA, prezzo precedente se dovuto, effetti di altri ribassi e punti preesistenti vanno allineati col professionista.",
+    "quota_e_destinazione": "Per segnalatore e campo vuoto: base premio riga × fascia. Per modalità promozione: base promozionale della riga ammessa × aliquota di campagna. L’ordine applica una sola modalità, richiesta esplicitamente o vuota. Le righe escluse di un carrello a codice promo pagano prezzo intero e in questa proposta restano prive di altre attribuzioni. Nessun accredito al registro aziendale da ordini con codice promo.",
+    "margine": "Provare prezzi, costi merci, IVA, commissioni, spedizione a carico LTD, quota solidale se attiva, resi e margine minimo dopo lo sconto. La sostenibilità della promozione cliente è una verifica distinta dalle soglie 36/42/50 del programma segnalatori. Un articolo sotto il 36% può essere selezionato soltanto in una campagna che lo ammetta espressamente e abbia margine approvato. Non applicare sconti cliente automatici ai prodotti sotto soglia.",
+    "eventi": "Il carrello può preventivare lo sconto cliente prima del pagamento. Con pagamento riuscito finalizzare una sola volta l’utilizzo del codice e il costo della relativa campagna, secondo la base di rendicontazione adottata. Se il pagamento fallisce, rilasciare la prenotazione e non creare consumo definitivo o premi. Per segnalatore o campo vuoto, registrare la quota soltanto su pagamento confermato e renderla disponibile secondo i termini approvati.",
+    "righe_e_idempotenza": "Conservare tipo codice, campagna e versione oppure segnalatore, istante di conferma, righe ammesse, valuta, quantità, prezzo unitario prima del codice, basi, sconti e importi effettivamente addebitati. Unicità per ordine/riga/evento nel ramo applicabile. Prima di creare il pagamento, ricalcolare e riservare in modo atomico eventuali limiti e budget, fissare il preventivo e prevedere una scadenza per la prenotazione. A pagamento già autorizzato o accettato conservare i termini originali.",
+    "resi_e_storni": "Ramo segnalatore o vuoto: storno limitato alla quota originaria della riga effettivamente rimborsata. Ramo promo: restituire al cliente l’importo effettivamente addebitato per unità resa, con rettifica di IVA, sconto allocato alla riga e costo campagna secondo la medesima base dello stanziamento. Un reso lascia invariate le altre righe e non crea punti né una nuova dotazione interna. Conservare chiavi univoche dei rimborsi e limite cumulativo. Decidere separatamente se un reso liberi il contingente di utilizzi del codice.",
+    "campagne": "Per le campagne finanziate dal budget promozioni: disponibile = maturato netto degli storni − impegni aperti − spesa effettiva. Al riscatto convertire l’impegno in spesa una volta. La riduzione di prezzo e il suo finanziamento sono due viste dello stesso utilizzo. In caso di rimborso rettificare l’utilizzo della campagna una volta sola secondo i criteri approvati. Tenere misura dello sconto al cliente distinta dalla misura contabile del costo della campagna.",
+    "rettifica_dopo_spesa": "Registrare sempre lo storno dovuto. Se crea un disavanzo gestionale del fondo, evidenziarlo e sospendere nuovi impegni fino a copertura. Tenere distinte rendicontazione interna e disponibilità bancaria.",
+    "migrazione": "Usare una data di decorrenza/versione approvata. Per gli ordini precedenti conservare i movimenti e le regole applicate. Un vecchio campo mancante non costituisce prova della scelta del cliente di acquistare senza codice.",
+    "presentazione": "Mostrare tipo riconosciuto, aliquota o beneficio, righe ammesse, importo dello sconto e totale aggiornato prima del pagamento. Codice personale: spiegare il premio del segnalatore. Campo vuoto: nessun premio o sconto al cliente. Codice promozionale: mostrare la riduzione immediata alle righe interessate. Correggere messaggi e immagini che promettono genericamente credito sugli acquisti propri.",
+    "interpretazione_del_beneficio_promozionale": "Per risolvere le due espressioni «codice sconto» e «cashback al cliente» adottiamo in anteprima lo sconto immediato sul prezzo delle righe ammesse. È un’interpretazione operativa esplicita, da confermare per l’uso reale. Non generare anche punti, rimborsi futuri o un credito a scadenza.",
+    "pagina_bonus_promozionali": {
+      "contenuto_minimo": [
+        "codice da copiare",
+        "sconto da 3% a 13%",
+        "prodotti o varianti inclusi e relativo collegamento",
+        "inizio e scadenza con ora e fuso",
+        "eventuali limiti effettivi e condizioni della campagna"
+      ],
+      "stati": [
+        "bozza",
+        "programmata",
+        "attiva",
+        "scaduta",
+        "sospesa"
+      ],
+      "pubblicazione": "Mostrare come utilizzabili solo campagne attive e approvate. Se il catalogo non ne contiene, mostrare lo stato vuoto. Anteprima e pubblicità usano la stessa fonte del checkout, senza codici di esempio riscattabili.",
+      "tempo": "Proposta: Europe/Rome, inizio incluso e termine escluso registrati come istanti esatti. Indicare all’utente data e ora limite in modo coerente. Pubblicizzare la nuova finestra soltanto dopo il rinnovo deliberato.",
+      "rinnovo": "Nuova versione con intervallo e condizioni approvati esplicitamente; eventuale riuso dello stesso codice solo con finestre non sovrapposte. Conservare uno storico delle versioni e i prezzi degli ordini già confermati."
+    },
+    "campi_della_campagna": [
+      "versione immutabile e stato approvazione",
+      "periodo con fuso e mercato",
+      "prodotto, SKU variante e costo/listino documentato",
+      "fascia referral di variante approvata e identificativo della relativa regola",
+      "codice promozionale valido e aliquota 3–13% per SKU, se presenti",
+      "limiti, prezzo di riferimento e sostenibilità",
+      "traccia delle modifiche"
+    ],
+    "massimo_coupon_sulla_stessa_riga": 1,
+    "calendario_per_sku": {
+      "sorgente": "Catalogo centrale di regole e campagne approvate. Tutte le superfici consumano lo stesso risultato per SKU, canale e istante.",
+      "referral": "Una sola regola referral effettiva per variante/istante; calcolare la fascia da sconto fornitore documentato su basi omogenee e verificare il margine residuo. Una campagna può modificare la configurazione del mese solo entro le fasce approvate per lo SKU. La variazione del solo sconto cliente non promuove mai la fascia referral.",
+      "scadenza": "Alla fine applicare l’eventuale base referral approvata e in corso. Senza base idonea e valida mostrare premio non disponibile. Ciascun coupon scaduto cessa separatamente.",
+      "pubblicazione": "Bozza, convalida, approvazione e pubblicazione di una versione coerente con fasce e offerte per SKU. A ogni inizio, fine, sospensione o rinnovo, aggiornare schede e cache. Per una pagina lasciata aperta aggiornare alla scadenza e al ritorno in primo piano.",
+      "ordini": "Una nuova versione aggiorna carrelli aperti. Confrontare preventivo e nuova quotazione sul server, segnalare ogni variazione di diritto/prezzo e chiedere conferma. Ordini conclusi e resi usano le versioni storiche delle singole righe."
+    },
+    "sconto_e_rimborso": "Nel collaudo si calcolano prima gli importi estesi per quantità su ciascuna riga; arrotondamento al centesimo su ciascun beneficio e somma successiva. Una restituzione parziale usa la differenza fra quote cumulative arrotondate della riga originale. Assumere unità equivalenti dentro ciascuna riga. Conservare sempre l’importo e l’IVA realmente addebitati."
+  },
+  "decisioni_da_confermare": {
+    "regola_sotto_il_36_percento": null,
+    "prezzo_di_riferimento_del_confronto_ordinario_o_promozionale_e_base_IVA": null,
+    "base_monetaria_ufficiale_del_premio_e_IVA": null,
+    "trattamento_sconti_carrello_crediti_spesi_spese_accessorie": null,
+    "margine_minimo_commerciale_e_copertura": null,
+    "criterio_arrotondamento_in_centesimi_e_rettifiche_cumulative": null,
+    "finestra_disponibilita_evento_decorrenza_e_resi": null,
+    "durata_punti_del_segnalatore_6_o_12_mesi_decorrenza_e_preavviso": null,
+    "validita_dei_codici_personali_durata_programma_data_avvio_regola": null,
+    "criteri_di_ammissibilita_e_documentazione_segnalatori": null,
+    "poteri_approvazione_campagne_riconciliazione_e_copertura_disavanzi": null,
+    "elenco_primi_codici_prodotti_aliquote_date_e_approvazione": null,
+    "conferma_sconto_immediato_anziche_credito_differito": null,
+    "trattamento_righe_escluse_e_carrelli_senza_prodotti_ammessi": null,
+    "compatibilita_con_ribassi_gia_applicati_e_crediti_spesi": null,
+    "base_costo_campagna_limiti_rimborsi_e_rinnovi": null,
+    "sovrapposizione_su_sku_e_modalita_esclusive": "Proposta: una sola modalità per ordine. Un solo coupon per riga. Il cliente conferma la scelta tra i coupon selezionati se più di uno riguarda il medesimo SKU."
+  },
+  "esempi_in_euro": {
+    "ipotesi": "Una riga a prezzo di riferimento e base per il premio pari a 100 EUR netti. Nessuno sconto ulteriore, spedizione, IVA o credito speso compresi nel calcolo. Residuo prima degli altri costi.",
+    "righe": [
+      {
+        "costo_netto": 50,
+        "sconto_fornitore_pct": 50,
+        "tasso_per_prodotto_pct": 35,
+        "con_codice_valido": {
+          "cliente": 0,
+          "segnalatore": 35,
+          "fondo": 0
+        },
+        "senza_codice": {
+          "cliente": 0,
+          "segnalatore": 0,
+          "fondo": 35
+        },
+        "residuo_prima_degli_altri_costi": 15
+      },
+      {
+        "costo_netto": 58,
+        "sconto_fornitore_pct": 42,
+        "tasso_per_prodotto_pct": 27,
+        "con_codice_valido": {
+          "cliente": 0,
+          "segnalatore": 27,
+          "fondo": 0
+        },
+        "senza_codice": {
+          "cliente": 0,
+          "segnalatore": 0,
+          "fondo": 27
+        },
+        "residuo_prima_degli_altri_costi": 15
+      },
+      {
+        "costo_netto": 64,
+        "sconto_fornitore_pct": 36,
+        "tasso_per_prodotto_pct": 21,
+        "con_codice_valido": {
+          "cliente": 0,
+          "segnalatore": 21,
+          "fondo": 0
+        },
+        "senza_codice": {
+          "cliente": 0,
+          "segnalatore": 0,
+          "fondo": 21
+        },
+        "residuo_prima_degli_altri_costi": 15
+      }
+    ],
+    "esempio_iva": "Se 100 EUR è il netto e 122 EUR il lordo, una base netta dà 35 EUR al 35%, una base lorda 42,70 EUR. Sono ipotesi alternative della stessa destinazione. Il trattamento ufficiale è ancora da approvare.",
+    "esempio_promozionale": {
+      "scenario_dimostrativo": "Articolo ammesso da 100 EUR al prezzo mostrato, IVA inclusa se dovuta. Nessun altro articolo, sconto, costo o spedizione. Il 10% serve solo per il collaudo.",
+      "sconto_immediato": 10,
+      "prezzo_da_pagare": 90,
+      "punti_acquirente": 0,
+      "premio_segnalatore": 0,
+      "nuova_quota_interna": 0
+    }
+  },
+  "riscontro_grafiche_storiche": {
+    "fonti": "Fascicolo originale pp. 3, 6, 8, 10 e relativi JPG del kit.",
+    "prevalenza": "Il massimo del 35% riguarda il premio al segnalatore diretto. Gli acquisti propri possono ottenere la sola riduzione immediata del 3–13% con un codice promozionale valido sui prodotti ammessi. Il termine «cashback» degli esempi storici non determina un secondo beneficio."
+  },
+  "stato_produzione": "Simulazione. I test e gli esempi non pubblicano codici spendibili, non avviano campagne e non attivano pagamenti o effetti economici reali."
+}

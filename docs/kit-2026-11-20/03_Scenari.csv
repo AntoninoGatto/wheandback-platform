@@ -1,0 +1,95 @@
+﻿caso;ordine;riga;descrizione;sconto_fornitore_pct;stato_pagamento;codice_del_singolo_ordine;evento;fascia_pct;esito_atteso;movimenti_reali_attesi;nota_verifica;base_di_test_eur;destinazione;delta_acquirente_test_eur;delta_segnalatore_test_eur;delta_fondo_test_eur;aliquota_codice_promo_pct;delta_sconto_immediato_cliente_eur;importo_merce_addebitato_eur;importo_merce_rimborsato_eur;delta_utilizzo_campagna_eur;sku_variante;codici_cliente_simulati;scelta_sulla_riga;regola_o_versione
+S01;T01;1;Sotto la soglia minima;35.99;pagato;valido A;pagamento;;SOTTO_36;0;La regola commerciale resta aperta. Nessun importo ipotetico entra nel saldo.;100;da_definire;0;0;0;;0;;;0;;;;
+S02;T02;1;Soglia del 36% esatto;36;pagato;valido A;pagamento;21;IN_ATTESA;0;;100;segnalatore A;0;21;0;;0;;;0;;;;
+S03;T03;1;Sconto appena sotto il 42%;41.99;pagato;valido A;pagamento;21;IN_ATTESA;0;;100;segnalatore A;0;21;0;;0;;;0;;;;
+S04;T04;1;Soglia del 42% esatto;42;pagato;valido A;pagamento;27;IN_ATTESA;0;;100;segnalatore A;0;27;0;;0;;;0;;;;
+S05;T05;1;Sconto appena sotto il 50%;49.99;pagato;valido A;pagamento;27;IN_ATTESA;0;;100;segnalatore A;0;27;0;;0;;;0;;;;
+S06;T06;1;Soglia del 50% esatto;50;pagato;valido A;pagamento;35;IN_ATTESA;0;;100;segnalatore A;0;35;0;;0;;;0;;;;
+S07;T07;1;Cliente senza codice;50;pagato;vuoto confermato;pagamento;35;IN_ATTESA;0;Quota gestionale aziendale. Nessun punto al compratore e nessun trasferimento bancario.;100;PROMO_INTERNO;0;0;35;;0;;;0;;;;
+S08;T08;1;Carrello misto, prima riga;36;pagato;valido A;pagamento;21;IN_ATTESA;0;Due pezzi da 50 EUR netti. Sommare alla riga 2 dello stesso ordine.;100;segnalatore A;0;21;0;;0;;;0;;;;
+S09;T08;2;Carrello misto, seconda riga;50;pagato;valido A;pagamento;35;IN_ATTESA;0;Totale premio di T08 = 38,50 EUR. Tutte le righe usano lo stesso codice scelto al checkout.;50;segnalatore A;0;17.50;0;;0;;;0;;;;
+S10;T08;1;Reso di uno dei due pezzi della riga 1;36;pagato;fotografia ordine: A;rimborso R1;21;STORNO;0;La seconda riga rimane intatta.;50;segnalatore A;0;-10.50;0;;0;;;0;;;;
+S11;T08;1;Notifica ripetuta del reso;36;pagato;fotografia ordine: A;duplicato R1;21;DUPLICATO_IGNORATO;0;;50;segnalatore A;0;0;0;;0;;;0;;;;
+S12;T06;1;Webhook di pagamento ripetuto;50;pagato;fotografia ordine: A;duplicato pagamento;35;DUPLICATO_IGNORATO;0;;100;segnalatore A;0;0;0;;0;;;0;;;;
+S13;T09;1;Pagamento rifiutato;50;rifiutato;valido A;rifiuto;35;RIFIUTATO;0;;100;nessuna;0;0;0;;0;;;0;;;;
+S14;T10;1;A ha invitato B, C indica B come proprio segnalatore;42;pagato;valido B;pagamento;27;IN_ATTESA;0;Solo B riceve 27. A è di secondo livello e riceve zero.;100;segnalatore B;0;27;0;;0;;;0;;;;
+S15;T11;1;Secondo ordine dello stesso cliente T06, codice A riconfermato;50;pagato;valido A;pagamento;35;IN_ATTESA;0;;100;segnalatore A;0;35;0;;0;;;0;;;;
+S16;T12;1;Frazione di centesimo;50;pagato;valido A;simulazione;35;ARROTONDAMENTO_DA_DEFINIRE;0;Quota esatta 0,105 EUR. Nessuna scelta automatica fra 0,10 e 0,11 EUR.;0.30;segnalatore A;0;;0;;0;;;0;;;;
+S17;T13;1;Sconto mancante;;pagato;valido A;classificazione;;DATO_MANCANTE;0;;100;da_verificare;0;0;0;;0;;;0;;;;
+S18;T14;1;Sconto oltre il 100%;101;pagato;vuoto confermato;classificazione;;DATO_NON_VALIDO;0;;100;da_verificare;0;0;0;;0;;;0;;;;
+S19;T15;1;Ordine di valore elevato;53;pagato;valido A;pagamento;35;IN_ATTESA;0;Senza tetto di prova 1.000. Ammissibilità e copertura da convalidare prima del reale.;4000;segnalatore A;0;1400;0;;0;;;0;;;;
+S20;T16;1;Nuovo ordine cliente T06 senza codice;50;pagato;vuoto confermato;pagamento;35;IN_ATTESA;0;Il codice A del precedente ordine non viene applicato automaticamente.;100;PROMO_INTERNO;0;0;35;;0;;;0;;;;
+S21;T17;1;Nuovo ordine cliente T06 con un codice diverso;50;pagato;valido B;pagamento;35;IN_ATTESA;0;B è il segnalatore di questa vendita, A riceve zero.;100;segnalatore B;0;35;0;;0;;;0;;;;
+S22;T18;1;Codice sconosciuto;50;non avviato;inesistente;conferma checkout;35;CORREGGERE_O_RIMUOVERE;0;;100;nessuna;0;0;0;;0;;;0;;;;
+S23;T18;1;Il cliente corregge il codice prima del pagamento;50;pagato;valido B;pagamento;35;IN_ATTESA;0;;100;segnalatore B;0;35;0;;0;;;0;;;;
+S24;T19;1;Codice personale disattivato;42;non avviato;inattivo;conferma checkout;27;CORREGGERE_O_RIMUOVERE;0;;100;nessuna;0;0;0;;0;;;0;;;;
+S25;T19;1;Il cliente rimuove il codice inattivo e prosegue;42;pagato;vuoto confermato;pagamento;27;IN_ATTESA;0;;100;PROMO_INTERNO;0;0;27;;0;;;0;;;;
+S26;T20;1;Il compratore indica il proprio codice;50;non avviato;proprio;conferma checkout;35;CORREGGERE_O_RIMUOVERE;0;Il proprio codice personale è escluso. Un codice sconto di campagna valido segue la modalità promozione.;100;nessuna;0;0;0;;0;;;0;;;;
+S27;T21;1;Codice aziendale digitato dal pubblico;42;non avviato;letterale PROMO_INTERNO;conferma checkout;27;CORREGGERE_O_RIMUOVERE;0;;100;nessuna;0;0;0;;0;;;0;;;;
+S28;T07;1;Reso parziale su ordine assegnato al fondo;50;pagato;fotografia ordine: vuoto;rimborso R2;35;STORNO;0;Restano 21 EUR dell’originaria quota di 35.;40;PROMO_INTERNO;0;0;-14;;0;;;0;;;;
+S29;T07;1;Resto della riga rimborsato;50;pagato;fotografia ordine: vuoto;rimborso R3;35;STORNO;0;Somma degli storni pari a 35. Ogni successiva notifica dello stesso rimborso ha delta zero.;60;PROMO_INTERNO;0;0;-21;;0;;;0;;;;
+S30;T22;1;Ordine annullato prima del pagamento;36;non avviato;vuoto confermato;annullamento;21;ANNULLATO;0;;100;nessuna;0;0;0;;0;;;0;;;;
+S31;T16;1;Chargeback totale definitivo dopo il pagamento;50;pagato;fotografia ordine: vuoto;contestazione definitiva CB1;35;STORNO;0;Registrare la rettifica anche a fondo già impegnato. Nessuna nuova spesa se il disponibile è negativo.;100;PROMO_INTERNO;0;0;-35;;0;;;0;;;;
+S32;T23;1;Ordine storico senza traccia del codice;50;pagato;campo assente su ordine storico;migrazione;35;NESSUNA_RIASSEGNAZIONE;0;Lasciare invariati i movimenti già assegnati secondo la versione originaria.;100;regola storica;0;0;0;;0;;;0;;;;
+S33;T24;1;Ordine avviato da link A, codice rimosso dal cliente;36;pagato;vuoto confermato;pagamento;21;IN_ATTESA;0;Nessuna attribuzione occulta a cookie o codice di un ordine precedente.;100;PROMO_INTERNO;0;0;21;;0;;;0;;;;
+S34;T25;1;Sconto negativo;-1;pagato;valido A;classificazione;;DATO_NON_VALIDO;0;;100;da_verificare;0;0;0;;0;;;0;;;;
+S35;T26;1;Prezzo di riferimento nullo;;pagato;valido A;classificazione;;DATO_NON_VALIDO;0;Nessuna divisione per zero.;0;da_verificare;0;0;0;;0;;;0;;;;
+S36;T27;1;Impegno campagne concorrente su 50 EUR disponibili;;pagato;;due richieste da 35 EUR;;UN_SOLO_IMPEGNO;0;Esattamente una richiesta si impegna per 35, residuo libero 15. Nessun nuovo accredito da vendita.;;PROMO_INTERNO;0;0;0;;0;;;0;;;;
+S37;T28;1;Campagna prenotata per 35 EUR su dotazione matura 50;;pagato;;liquidazione unica;;TRASFORMA_IMPEGNO_IN_SPESA;0;Prima: maturato 50, impegni aperti 35, speso 0, disponibile 15. Dopo: maturato 50, impegni 0, speso 35, disponibile 15.;;PROMO_INTERNO;0;0;0;;0;;;0;;;;
+S38;T29;1;Il database riceve due notifiche in ordine inverso;50;pagato;vuoto confermato;rimborso precede conferma PSP;35;RICONCILIATO_NETTO_ZERO;0;Accodare o riconciliare con evento originale. Rimborsato totalmente: saldo finale attribuibile a questa riga zero.;100;PROMO_INTERNO;0;0;0;;0;;;0;;;;
+S39;T30;1;Sotto soglia senza segnalatore;35.99;pagato;vuoto confermato;pagamento;;SOTTO_36;0;Nessun 5% automatico e nessuna dotazione attribuita al fondo prima di una decisione. Una campagna cliente con questo SKU e margine approvato ha una configurazione distinta.;100;da_definire;0;0;0;;0;;;0;;;;
+S40;P01;1;Percentuale promozionale minima inclusa;50;simulato;campagna test 3;pagamento;;SCONTO_APPLICATO;0;"Base prezzo cliente. Esempio finanziato dal budget; rendicontazione test al valore facciale.";100;sconto cliente;0;0;0;3;3;97;;3;;;;
+S41;P02;1;Percentuale promozionale massima inclusa;50;simulato;campagna test 13;pagamento;;SCONTO_APPLICATO;0;;100;sconto cliente;0;0;0;13;13;87;;13;;;;
+S42;P03;1;Percentuale inferiore al 3%;50;simulato;bozza test;pubblicazione;;PUBBLICAZIONE_RESPINTA;0;;100;nessuna;0;0;0;2.99;0;;;0;;;;
+S43;P04;1;Percentuale superiore al 13%;50;simulato;bozza test;pubblicazione;;PUBBLICAZIONE_RESPINTA;0;;100;nessuna;0;0;0;13.01;0;;;0;;;;
+S44;P05;1;Due unità da 50 EUR incluse in carrello misto;50;simulato;campagna test 10;pagamento;;SCONTO_APPLICATO;0;;100;sconto cliente;0;0;0;10;10;90;;10;;;;
+S45;P05;2;Riga non ammessa nel medesimo ordine;50;simulato;campagna test 10;pagamento;;RIGA_PREZZO_INTERO;0;TOTALE P05 120 EUR. Nessuna percentuale al segnalatore né dotazione interna sulle righe escluse.;30;sconto cliente;0;0;0;10;0;30;;0;;;;
+S46;P05;1;Resa una delle due unità agevolate;50;simulato;versione originaria 10;rimborso R10;;RIMBORSO_NETTO_SCONTO;0;Valori firmati nello storico. Annullo lo sconto della sola unità resa nella rendicontazione. La riga 2 resta invariata.;50;sconto cliente;0;0;0;10;-5;;45;-5;;;;
+S47;P05;1;Notifica di rimborso già ricevuta;50;simulato;versione originaria 10;duplicato R10;;DUPLICATO_IGNORATO;0;;50;sconto cliente;0;0;0;10;0;;0;0;;;;
+S48;P05;1;Resa la seconda unità dopo la scadenza;50;simulato;versione originaria 10;rimborso R11;;RIMBORSO_NETTO_SCONTO;0;Dopo i due rimborsi l’importo restituito per la riga 1 è pari a 90 EUR.;50;sconto cliente;0;0;0;10;-5;;45;-5;;;;
+S49;P05;2;Rientro della riga esclusa;50;simulato;versione originaria 10;rimborso R12;;RIMBORSO_PREZZO_INTERO;0;;30;sconto cliente;0;0;0;10;0;;30;0;;;;
+S50;P06;1;Carrello privo di SKU della campagna;50;simulato;campagna test 10;conferma checkout;;CORREGGERE_O_RIMUOVERE;0;Indicare i prodotti ammessi. Nessun passaggio tacito al campo vuoto.;100;nessuna;0;0;0;10;0;;;0;;;;
+S51;P07;1;Codice personale e coupon richiesti sullo stesso ordine;50;simulato;A + campagna test;conferma checkout;;SCEGLI_MODALITA;0;Tra segnalatore e promozioni si sceglie la modalità. Più coupon nella modalità sconti sono ammessi.;100;nessuna;0;0;0;10;0;;;0;;;;
+S52;P08;1;Rimpiazzo del segnalatore prima del pagamento;50;simulato;A poi campagna test 10;pagamento;;SOLO_SCONTO_APPLICATO;0;La scelta finale prevale. Nessun premio ad A e nessun accredito interno.;100;sconto cliente;0;0;0;10;10;90;;10;;;;
+S53;P09;1;Rimpiazzo del promo con un codice personale;50;simulato;promo poi valido A;pagamento;35;SOLO_PREMIO_SEGNALATORE;0;Prezzo ripristinato, zero costo campagna, solo premio originario 35.;100;segnalatore A;0;35;0;;0;100;;0;;;;
+S54;P10;1;Codice mancante dalla tabella o sospeso al checkout;50;simulato;disattivato;conferma checkout;;CORREGGERE_O_RIMUOVERE;0;;100;nessuna;0;0;0;;0;;;0;;;;
+S55;P11;1;Inizio esatto della finestra autorizzata;50;simulato;campagna test 10;pagamento all’inizio incluso;;SCONTO_APPLICATO;0;;100;sconto cliente;0;0;0;10;10;90;;10;;;;
+S56;P12;1;Termine esatto di validità;50;simulato;campagna test 10;conferma al termine escluso;;CODICE_SCADUTO;0;Mostrare il motivo. Nessun addebito e nessuna conversione automatica in ordine senza codice.;100;nessuna;0;0;0;10;0;;;0;;;;
+S57;P13;1;Scadenza tra carrello e nuova autorizzazione;50;simulato;campagna test 10;preventivo scaduto;;RICONFERMA_RICHIESTA;0;Il server richiede correzione o rimozione e conferma del nuovo totale prima del pagamento.;100;nessuna;0;0;0;10;0;;;0;;;;
+S58;P14;1;Rinnovo per il mese seguente;50;simulato;campagna test nuova versione;pubblicazione approvata;;NUOVA_FINESTRA;0;Vecchi ordini conservano la versione di origine. Senza approvazione il codice rimane scaduto.;100;nessuna;0;0;0;12;0;;;0;;;;
+S59;P15;1;Cambiato lo sconto al rinnovo dopo un ordine concluso;50;simulato;versione originaria 10;rimborso R13;;RIMBORSO_TERMINI_ORIGINARI;0;"Premessa: riga originaria 50 EUR prima dello sconto, pagata 45 EUR; nuovo 12% irrilevante.";50;sconto cliente;0;0;0;10;-5;;45;-5;;;;
+S60;P16;1;Ultima disponibilità della campagna richiesta da due clienti;50;simulato;campagna test 10;due conferme concorrenti;;UNA_SOLA_PRENOTAZIONE;0;Un cliente ottiene il prezzo agevolato e l’altro riceve indisponibilità con possibilità di modifica. Solo il pagamento confermato consuma il budget prenotato.;100;nessuna;0;0;0;10;0;;;0;;;;
+S61;P17;1;Pagamento promo rifiutato;50;rifiutato;campagna test 10;rifiuto definitivo;;PRENOTAZIONE_RILASCIATA;0;;100;nessuna;0;0;0;10;0;;;0;;;;
+S62;P18;1;Notifica di pagamento duplicata;50;simulato;versione originaria 10;duplicato pagamento;;DUPLICATO_IGNORATO;0;;100;sconto cliente;0;0;0;10;0;0;;0;;;;
+S63;P19;1;SKU con sconto fornitore sotto 36% ammesso espressamente alla campagna;35;simulato;campagna test 3;pagamento;;SCONTO_CAMPAGNA_INDIPENDENTE;0;"Ipotesi di collaudo con margine e inclusione SKU già approvati; nessun premio di fascia.";100;sconto cliente;0;0;0;3;3;97;;3;;;;
+S64;P20;1;Codice test coincidente con un codice segnalatore attivo;50;simulato;codice duplicato;creazione codice;;COLLISIONE_RIFIUTATA;0;Il tipo deve risultare univoco anche dopo la normalizzazione adottata.;100;nessuna;0;0;0;10;0;;;0;;;;
+S65;P21;1;Nessuna campagna pubblicata;;simulato;nessuno;visita pagina;;TABELLA_VUOTA;0;Mostrare stato vuoto. Nessun codice demo spendibile appare fra le offerte.;;nessuna;0;0;0;;0;;;0;;;;
+S66;P22;1;Budget promozioni alimentato da quota 35% su base 100 con costo 50;50;simulato;vuoto;pagamento;35;IN_ATTESA;0;Solo 35 EUR alimentano il registro. Il margine commerciale lordo di 50 EUR è una grandezza diversa.;100;PROMO_INTERNO;0;0;35;;0;100;;0;;;;
+S67;P23;1;Campagna futura non ancora iniziata;50;simulato;campagna test 10;conferma prima dell’inizio;;CODICE_NON_ANCORA_VALIDO;0;;100;nessuna;0;0;0;10;0;;;0;;;;
+S68;P24;1;Stesso codice con due versioni temporali sovrapposte;50;simulato;campagna test 10;pubblicazione rinnovo;;SOVRAPPOSIZIONE_RIFIUTATA;0;;100;nessuna;0;0;0;10;0;;;0;;;;
+S69;P25;1;Con codice promo pagato a prezzo comprensivo di IVA;50;simulato;campagna test 10;pagamento;;SCONTO_APPLICATO;0;Esempio al valore facciale: addebito 109,80 EUR per la merce. La base contabile del costo marketing viene riconciliata con IVA e vendita, senza una seconda spesa.;122;sconto cliente;0;0;0;10;12.20;109.80;;12.20;;;;
+S70;M01;1;Carrello di novembre, modalità sconti;;collaudo;;;35;CALCOLO_PER_RIGA;0;;122;;;0;0;13;15.86;106.14;;;DEMO-L01;DEMO-LUCE13 + DEMO-CUCINA8 + DEMO-PET3;DEMO-LUCE13;NOV
+S71;M01;2;Carrello di novembre, modalità sconti;;collaudo;;;27;CALCOLO_PER_RIGA;0;;61;;;0;0;8;4.88;56.12;;;DEMO-B17;DEMO-LUCE13 + DEMO-CUCINA8 + DEMO-PET3;DEMO-CUCINA8;NOV
+S72;M01;3;Carrello di novembre, modalità sconti;;collaudo;;;21;CALCOLO_PER_RIGA;0;;24.4;;;0;0;3;0.73;23.67;;;DEMO-C02;DEMO-LUCE13 + DEMO-CUCINA8 + DEMO-PET3;DEMO-PET3;NOV
+S73;M02;1;Carrello di novembre, modalità segnalatore;;collaudo;;;35;CALCOLO_PER_RIGA;0;;100;;;35;0;;0;122;;;DEMO-L01;AMICO;;NOV
+S74;M02;2;Carrello di novembre, modalità segnalatore;;collaudo;;;27;CALCOLO_PER_RIGA;0;;50;;;13.5;0;;0;61;;;DEMO-B17;AMICO;;NOV
+S75;M02;3;Carrello di novembre, modalità segnalatore;;collaudo;;;21;CALCOLO_PER_RIGA;0;;20;;;4.2;0;;0;24.4;;;DEMO-C02;AMICO;;NOV
+S76;M03;1;Carrello di novembre, modalità vuoto;;collaudo;;;35;CALCOLO_PER_RIGA;0;;100;;;0;35;;0;122;;;DEMO-L01;;;NOV
+S77;M03;2;Carrello di novembre, modalità vuoto;;collaudo;;;27;CALCOLO_PER_RIGA;0;;50;;;0;13.5;;0;61;;;DEMO-B17;;;NOV
+S78;M03;3;Carrello di novembre, modalità vuoto;;collaudo;;;21;CALCOLO_PER_RIGA;0;;20;;;0;4.2;;0;24.4;;;DEMO-C02;;;NOV
+S79;M04;;Due coupon selezionati coprono lo stesso articolo;;collaudo;;;;MOSTRA_13_E_5_E_PROPONI_13;0;Attendere scelta o conferma prima del pagamento.;;;;;;;;;;;DEMO-L01;DEMO-LUCE13 + DEMO-CASA5;;
+S80;M04;;Cliente sceglie consapevolmente il coupon del 5%;;collaudo;;;;APPLICA_5;0;;;;;;;5;6.1;115.9;;;DEMO-L01;DEMO-LUCE13 + DEMO-CASA5;DEMO-CASA5;
+S81;M05;;Rimosso solo il coupon lampada, mantenuti bollitore e ciotola;;collaudo;;;;RIPRISTINA_RIGA;0;"Totale merce 201,79 EUR; sconto ancora attivo 5,61 EUR.";;;;;0;;;122;;;DEMO-L01;;;
+S82;M06;;Stesso codice ammesso su due SKU con differenti percentuali per SKU;;collaudo;;;;APPLICA_PERCENTUALE_DI_VARIANTE;0;Configurazione di prova separata da novembre: coupon trasversale assegna 10% alla lampada e 6% al bollitore. Le righe ricevono 12,20 e 3,66 EUR di riduzione, mai un tasso medio.;;;;;;;;;;;DEMO-B17;;;
+S83;M07;;Restituzione terzo prodotto dopo cambio campagna;;collaudo;;;;RIMBORSA_VERSIONE_NOVEMBRE;0;"Rettifica la sola campagna originale secondo la metrica di prova; rimborso merce basato sulla riga pagata.";;;;;;;;;23.67;-0.73;DEMO-C02;;;NOV
+S84;M08;;Rinnovo dicembre: la ciotola perde il coupon, resta referral 21%;;collaudo;;;21;NON_MOSTRARE_COUPON_SCADUTO;0;Testare scheda, tabella, carrello e server alla mezzanotte italiana, inclusi cambio variante e ritorno alla pagina.;;;;;;;;;;;DEMO-C02;;;DIC
+S85;M09;;Rinnovo dicembre con nuova fonte dei costi approvata;;collaudo;;;27;NUOVI_TASSI_27_E_7;0;"Carrello aperto deve aggiornarsi; ordini confermati restano NOV.";;;;;;7;;;;;DEMO-L01;;;DIC
+S86;M09;;Il medesimo istante aggiorna anche gli altri prodotti;;collaudo;;;35;NUOVI_TASSI_35_E_11;0;;;;;;;11;;;;;DEMO-B17;;;DIC
+S87;M10;;Tentata pubblicazione di fascia oltre quella sostenuta dal listino;;collaudo;;;;RIFIUTA_REVISIONE;0;Verificare che nessuna superficie riceva parte della revisione non valida.;;;;;;;;;;;DEMO-B17;;;
+S88;M11;;Variazione solo del coupon con margini invariati;;collaudo;;;;CONSERVA_FASCIA_APPROVATA;0;Una percentuale sconto cliente non modifica da sola la fascia referral.;;;;;;;;;;;DEMO-L01;;;
+S89;M12;;Due versioni referral per medesima variante e intervallo;;collaudo;;;;RIFIUTA_AMBIGUITA;0;;;;;;;;;;;;DEMO-L01;;;
+S90;M13;;Riga assente dalle nuove regole referral a scadenza;;collaudo;;;;RIPRENDI_SOLO_BASE_APPROVATA;0;Senza una base ordinaria valida mostrare premio non disponibile e zero quota in anteprima.;;;;;;;;;;;DEMO-B17;;;
+S91;M14;;Tentativo di pagamento con preventivo superato e premio diminuito;;collaudo;;;;AGGIORNA_E_CHIEDI_CONFERMA;0;Anche quando il prezzo merce è identico, il cliente deve vedere la nuova attribuzione.;;;;;;;;;;;DEMO-B17;;;
+S92;M15;;Tre unità rese in sequenza su importo ripartibile di 1 EUR;;collaudo;;;;RICONCILIA_CENTESIMI;0;"Storni in centesimi 33, 34, 33 con regola cumulativa; stessa operazione di reso duplicata produce zero movimento aggiuntivo.";;;;;;;;;;;DEMO-L01;;;
+S93;M16;;Esaurimento simultaneo dell’ultimo utilizzo fra due ordini multicoupon;;collaudo;;;;RISERVA_O_RIPREVENTIVA;0;Transazione atomica per riserve e limiti. Sul secondo ordine rivalutare prima di pagare e mostrare le altre campagne valide.;;;;;;;;;;;DEMO-L01;;;
+S94;M17;;Codice identico digitato due volte;;collaudo;;;;DEDUPLICA;0;"Uno sconto per riga; nessun secondo consumo di budget.";;;;;;;;;;;DEMO-B17;;;
