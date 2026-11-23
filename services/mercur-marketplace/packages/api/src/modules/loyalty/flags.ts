@@ -10,6 +10,10 @@ export type BenefitFlags = {
   rewardUnlockEvent: string | null
   rewardUnlockDays: number | null
   creditExpiryMonths: number | null
+  creditWarningDays: number
+  couponCreditBps: number
+  minMarginBps: number
+  withdrawalDays: number
 }
 
 function enabled(value: string | undefined): boolean {
@@ -36,6 +40,11 @@ export function benefitFlags(env: NodeJS.ProcessEnv = process.env): BenefitFlags
     referralCapCents: optionalInt(env.REFERRAL_CAP_CENTS),
     rewardUnlockEvent: (env.REWARD_UNLOCK_EVENT || "").trim() || null,
     rewardUnlockDays: optionalInt(env.REWARD_UNLOCK_DAYS),
-    creditExpiryMonths: optionalInt(env.CREDIT_EXPIRY_MONTHS),
+    // Empty means the pilot: 12 months from the day the credit becomes spendable.
+    creditExpiryMonths: optionalInt(env.CREDIT_EXPIRY_MONTHS) ?? 12,
+    creditWarningDays: optionalInt(env.CREDIT_WARNING_DAYS) ?? 30,
+    couponCreditBps: optionalInt(env.CREDIT_ON_COUPON_ORDER_BPS) ?? 0,
+    minMarginBps: optionalInt(env.MIN_MARGIN_BPS) ?? 1000,
+    withdrawalDays: optionalInt(env.REWARD_UNLOCK_DAYS) ?? 14,
   }
 }

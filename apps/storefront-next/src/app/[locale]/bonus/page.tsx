@@ -51,7 +51,7 @@ export default async function BonusPage({ params }: BonusPageProps) {
     <main className="flex min-h-screen flex-col bg-[#F1F0F1]">
       <StorefrontHeader locale={locale} />
       <div className="mx-auto w-full max-w-5xl px-6 py-12">
-        <h1 className="text-3xl font-extrabold text-[#253866]">Codici sconto</h1>
+        <h1 className="text-3xl font-extrabold text-[#253866]">Bonus promozionali</h1>
         <p className="mt-3 max-w-2xl text-[#293241]">
           Un codice per riga, tra il 3% e il 13%. Se due codici coprono la stessa riga, in checkout ti chiediamo quale usare.
         </p>

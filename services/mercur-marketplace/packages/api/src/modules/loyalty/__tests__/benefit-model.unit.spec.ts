@@ -14,7 +14,8 @@ const decEnd = inclusiveCalendarEndUtc("2026-12-31")
 /**
  * Assumed basket, because the owner's 94-scenario kit was not attached.
  * Three lines, VAT 22%, bases 100 / 50 / 20 €, tiers 35 / 27 / 21.
- * November codes 13% / 8% / 3%. December codes 10% / 5% and the small line uncovered.
+ * November codes 13% / 8% / 3%. December dossier: lamp 7%, kettle 11%, bowl uncovered,
+ * and supplier discounts move 52%→45% and 45%→51% so the tiers become 27% and 35%.
  * Those inputs are what produce 52,70 €, 185,93 € and 192,15 €. They are not adjusted after the fact.
  */
 const dossierLines: QuoteLineInput[] = [
@@ -79,8 +80,8 @@ const promos: PromoCode[] = [
   promo("LAMP13", "v_lamp", 1300, "2026-11-01T00:00:00.000Z", novEnd),
   promo("MID8", "v_mid", 800, "2026-11-01T00:00:00.000Z", novEnd),
   promo("SMALL3", "v_small", 300, "2026-11-01T00:00:00.000Z", novEnd),
-  promo("LAMP10", "v_lamp", 1000, decStart, decEnd),
-  promo("MID5", "v_mid", 500, decStart, decEnd),
+  promo("LAMP7", "v_lamp", 700, decStart, decEnd),
+  promo("KET11", "v_mid", 1100, decStart, decEnd),
 ]
 
 const baseQuote = {
@@ -163,15 +164,37 @@ describe("quoteCart dossier basket", () => {
     expect(november.totals.price_paid_cents).toBe(18593)
     expect(november.totals.reward_cents).toBe(0)
     expect(november.totals.internal_cents).toBe(0)
+    const decemberLines = dossierLines.map((line) => {
+      if (line.line_id === "lamp") return { ...line, supplier_discount_bps: 4500 }
+      if (line.line_id === "mid") return { ...line, supplier_discount_bps: 5100 }
+      return line
+    })
     const december = quoteCart({
       ...baseQuote,
+      lines: decemberLines,
       mode: "coupons",
       now: "2026-12-15T12:00:00.000Z",
-      coupon_codes: ["LAMP10", "MID5", "LAMP13"],
+      coupon_codes: ["LAMP7", "KET11", "LAMP13"],
     })
+    expect(december.lines.map((line) => [line.line_id, line.discount_cents, line.price_paid_cents])).toEqual([
+      ["lamp", 854, 11346],
+      ["mid", 671, 5429],
+      ["small", 0, 2440],
+    ])
     expect(december.totals.price_paid_cents).toBe(19215)
+    expect(december.totals.reward_cents).toBe(0)
+    expect(december.totals.internal_cents).toBe(0)
     expect(december.reasons).toContainEqual({ code: "LAMP13", reason: "expired" })
-    expect(december.lines.find((line) => line.line_id === "lamp")?.code).toBe("LAMP10")
+    const decemberReferral = quoteCart({
+      ...baseQuote,
+      lines: decemberLines,
+      mode: "referrer",
+      now: "2026-12-15T12:00:00.000Z",
+      referrer_code: "NINO",
+      buyer_customer_id: "cus_buyer",
+    })
+    expect(decemberReferral.lines.map((line) => line.reward_cents)).toEqual([2700, 1750, 420])
+    expect(decemberReferral.totals.reward_cents).toBe(4870)
   })
 
   it("keeps a valid code when another code is unknown", () => {

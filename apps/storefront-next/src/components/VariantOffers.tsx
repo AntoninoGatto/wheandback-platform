@@ -86,11 +86,13 @@ export function VariantOffers({
           {offer.in_review ? (
             <p className="rounded-xl bg-[#F1F0F1] px-3 py-2">In revisione: nessun vantaggio su questa variante.</p>
           ) : null}
+          <h2 className="font-extrabold text-[#253866]">Premio al segnalatore</h2>
           {offer.reward ? (
             <p>{referrerPieceCopy(offer.reward.cents_per_unit, offer.reward.bps, offer.reward.base_cents)}</p>
           ) : (
-            <p>Nessun premio referral su questa variante.</p>
+            <p>Premio non disponibile.</p>
           )}
+          <h2 className="font-extrabold text-[#253866]">Sconto per te con codice</h2>
           {offer.codes.length ? (
             <ul className="space-y-2">
               {offer.codes.map((code) => (
@@ -107,7 +109,7 @@ export function VariantOffers({
               ))}
             </ul>
           ) : (
-            <p>Nessun codice attivo su questa variante.</p>
+            <p>Nessuna promozione attiva.</p>
           )}
         </div>
       ) : null}

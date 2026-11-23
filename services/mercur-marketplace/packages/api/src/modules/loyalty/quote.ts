@@ -1,3 +1,4 @@
+import { fasciaEffettiva } from "./calcolo"
 import { discountCents, lineRewardCents, tierFor } from "./tiers"
 
 export type BenefitMode = "referrer" | "none" | "coupons"
@@ -40,6 +41,7 @@ export type PersonalCode = {
 export type QuoteReasonName =
   | "unknown"
   | "expired"
+  | "not_yet_valid"
   | "exhausted"
   | "self-referral"
   | "disabled"
@@ -113,7 +115,8 @@ function classifyPromo(promo: PromoCode | undefined, nowMs: number, personal: Se
   if (!promo) return { ok: false, reason: "unknown" }
   if (personal.has(norm(promo.code))) return { ok: false, reason: "unknown" }
   if (promo.status === "expired" || nowMs >= Date.parse(promo.ends_at)) return { ok: false, reason: "expired" }
-  if (promo.status !== "approved" || nowMs < Date.parse(promo.starts_at)) return { ok: false, reason: "unknown" }
+  if (promo.status === "approved" && nowMs < Date.parse(promo.starts_at)) return { ok: false, reason: "not_yet_valid" }
+  if (promo.status !== "approved") return { ok: false, reason: "unknown" }
   if (
     promo.max_uses != null &&
     promo.uses_consumed + promo.uses_reserved >= promo.max_uses
@@ -126,9 +129,9 @@ function classifyPromo(promo: PromoCode | undefined, nowMs: number, personal: Se
 
 function effectiveTier(line: QuoteLineInput): number | null {
   if (line.in_review) return null
-  if (line.referral_bps_override != null && line.referral_bps_override > 0) return line.referral_bps_override
-  if (line.supplier_discount_bps == null) return null
-  return tierFor(line.supplier_discount_bps)
+  const cap = line.supplier_discount_bps == null ? null : tierFor(line.supplier_discount_bps)
+  // A campaign may lower the tier. It cannot raise it above the supplier cap.
+  return fasciaEffettiva(cap, line.referral_bps_override)
 }
 
 function applyCap(lines: QuoteLineOutput[], capCents: number | null | undefined, already: number) {
